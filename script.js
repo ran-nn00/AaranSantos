@@ -24,7 +24,7 @@ if (sections.length && links.length) {
   });
 }
 
-// ---------- lightbox (click a picture to see it full size) ----------
+// ---------- lightbox (click a card to see its picture full size) ----------
 const lightboxOverlay = document.getElementById('lightboxOverlay');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxClose = document.getElementById('lightboxClose');
@@ -42,10 +42,10 @@ if (lightboxOverlay && lightboxImg) {
     if (lightboxCounter) lightboxCounter.textContent = (index + 1) + ' / ' + photos.length;
   }
 
-  // any image with the lightbox-trigger class opens the popup when clicked
+  // any image with the lightbox-trigger class opens the popup when its card is clicked
   // if it has data-images="a.jpg, b.jpg", the popup gets arrows to go through them
   document.querySelectorAll('.lightbox-trigger').forEach(img => {
-    img.addEventListener('click', () => {
+    const openLightbox = () => {
       photos = img.dataset.images
         ? img.dataset.images.split(',').map(p => p.trim())
         : [img.src];
@@ -54,7 +54,12 @@ if (lightboxOverlay && lightboxImg) {
       lightboxImg.alt = img.alt;
       lightboxOverlay.classList.toggle('gallery-mode', photos.length > 1);
       lightboxOverlay.classList.add('open');
-    });
+    };
+
+    // make the whole card clickable, not just the image
+    const card = img.closest('.list-card') || img;
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', openLightbox);
   });
 
   function nextPhoto() {
