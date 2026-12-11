@@ -121,9 +121,12 @@
     <p class="section-sub">Final project outputs and documentation compiled here.</p>
     <div class="list-grid">
       <div class="list-card">
-        <img src="page1_finalproj.jpg" alt="page 1" class="list-card-img lightbox-trigger" loading="lazy">
+        <!-- data-images = the pictures shown in the popup, in order -->
+        <img src="page1_finalproj.jpg" alt="page 1" class="list-card-img lightbox-trigger" loading="lazy"
+             data-images="page1_finalproj.jpg, page2_finalproj.jpg">
         <h4>Final Project</h4>
         <p>description.</p>
+        <span class="photo-count">2 photos · click to view</span>
       </div>
     </div>
   </div>
@@ -150,7 +153,11 @@
 <!-- lightbox popup, hidden until a picture is clicked -->
 <div class="lightbox-overlay" id="lightboxOverlay">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <!-- arrows + counter only show when a picture has more than one photo -->
+  <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8249;</button>
   <img src="" alt="" class="lightbox-img" id="lightboxImg">
+  <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Next">&#8250;</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
 </div>
 
 <script src="script.js"></script>
