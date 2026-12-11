@@ -28,19 +28,50 @@ if (sections.length && links.length) {
 const lightboxOverlay = document.getElementById('lightboxOverlay');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+const lightboxCounter = document.getElementById('lightboxCounter');
 
 if (lightboxOverlay && lightboxImg) {
+  // the list of photos in the popup right now, and which one is showing
+  let photos = [];
+  let index = 0;
+
+  function showPhoto() {
+    lightboxImg.src = photos[index];
+    if (lightboxCounter) lightboxCounter.textContent = (index + 1) + ' / ' + photos.length;
+  }
+
   // any image with the lightbox-trigger class opens the popup when clicked
+  // if it has data-images="a.jpg, b.jpg", the popup gets arrows to go through them
   document.querySelectorAll('.lightbox-trigger').forEach(img => {
     img.addEventListener('click', () => {
-      lightboxImg.src = img.src;
+      photos = img.dataset.images
+        ? img.dataset.images.split(',').map(p => p.trim())
+        : [img.src];
+      index = 0;
+      showPhoto();
       lightboxImg.alt = img.alt;
+      lightboxOverlay.classList.toggle('gallery-mode', photos.length > 1);
       lightboxOverlay.classList.add('open');
     });
   });
 
+  function nextPhoto() {
+    index = (index + 1) % photos.length;
+    showPhoto();
+  }
+
+  function prevPhoto() {
+    index = (index - 1 + photos.length) % photos.length;
+    showPhoto();
+  }
+
+  if (lightboxNext) lightboxNext.addEventListener('click', nextPhoto);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', prevPhoto);
+
   function closeLightbox() {
-    lightboxOverlay.classList.remove('open');
+    lightboxOverlay.classList.remove('open', 'gallery-mode');
     lightboxImg.src = '';
   }
 
@@ -51,8 +82,11 @@ if (lightboxOverlay && lightboxImg) {
     if (e.target === lightboxOverlay) closeLightbox();
   });
 
-  // esc key closes it too
+  // esc closes it, left/right arrow keys switch photos
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
+    if (!lightboxOverlay.classList.contains('gallery-mode')) return;
+    if (e.key === 'ArrowRight') nextPhoto();
+    if (e.key === 'ArrowLeft') prevPhoto();
   });
 }
