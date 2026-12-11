@@ -160,7 +160,9 @@
   .lightbox-close{top:14px;right:14px;}
 }
 
-/* ---------- PDF CARDS (add to the bottom of Activities.css) ---------- */
+/* ---------- PDF CARDS ---------- */
+.pdf-card{cursor:pointer;}
+.pdf-card:focus-visible{outline:2px solid var(--purple);outline-offset:3px;}
 .pdf-card h4{padding-top:18px;}
 .pdf-card p{padding-bottom:16px;}
 
@@ -191,7 +193,7 @@
   transition:opacity .25s;
 }
 .pdf-card:hover .pdf-thumb::after,
-.pdf-thumb:focus-visible::after{opacity:1;}
+.pdf-card:focus-visible .pdf-thumb::after{opacity:1;}
 
 .pdf-badge{
   position:absolute;
