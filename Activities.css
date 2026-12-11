@@ -26,7 +26,7 @@
 /* picture fills the top of the card at a fixed height */
 .list-card-img{
   width:100%;
-  height:170px;
+  height:260px;
   object-fit:cover;
   object-position:top center;
   border-radius:0;
