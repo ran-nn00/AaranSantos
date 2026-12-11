@@ -1,0 +1,54 @@
+<!--activities (PDF) section-->
+<section class="activity-section" id="labact">
+  <div class="container">
+    <h2>Activities</h2>
+    <p class="section-sub">All laboratory activities compiled here.</p>
+    <div class="list-grid">
+
+      <div class="list-card pdf-card">
+        <button type="button" class="pdf-thumb" data-pdf="pdf/Module1_Act1.pdf" data-title="Activity 1: Emerging Technologies" aria-label="Open Activity 1 PDF">
+          <img src="act1-cover.jpg" alt="Cover page of Activity 1" class="list-card-img" loading="lazy">
+          <span class="pdf-badge">PDF</span>
+        </button>
+        <h4>Activity 1</h4>
+        <p>Module 1: Emerging Technologies<br>DCIT 26 · September 2026</p>
+        <div class="pdf-actions">
+          <button type="button" class="pdf-btn pdf-btn-primary" data-pdf="pdf/Module1_Act1.pdf" data-title="Activity 1: Emerging Technologies">View PDF</button>
+          <a class="pdf-btn" href="pdf/Module1_Act1.pdf" download>Download</a>
+        </div>
+      </div>
+
+      <div class="list-card pdf-card">
+        <button type="button" class="pdf-thumb" data-pdf="pdf/Module2_Act2.pdf" data-title="Activity 2: Smart Manufacturing Interview Guide" aria-label="Open Activity 2 PDF">
+          <img src="act2-cover.jpg" alt="Cover page of Activity 2" class="list-card-img" loading="lazy">
+          <span class="pdf-badge">PDF</span>
+        </button>
+        <h4>Activity 2</h4>
+        <p>Module 2: Smart Manufacturing Interview Guide<br>DCIT 26 · September 2026</p>
+        <div class="pdf-actions">
+          <button type="button" class="pdf-btn pdf-btn-primary" data-pdf="pdf/Module2_Act2.pdf" data-title="Activity 2: Smart Manufacturing Interview Guide">View PDF</button>
+          <a class="pdf-btn" href="pdf/Module2_Act2.pdf" download>Download</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  Paste this ONCE, right after your lightbox popup (before the <script> tags)
+  ============================================================ -->
+<div class="pdf-overlay" id="pdfOverlay" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+  <div class="pdf-modal">
+    <div class="pdf-bar">
+      <span class="pdf-bar-title" id="pdfTitle"></span>
+      <a class="pdf-bar-btn" id="pdfNewTab" href="#" target="_blank" rel="noopener">Open in new tab</a>
+      <a class="pdf-bar-btn" id="pdfDownload" href="#" download>Download</a>
+      <button type="button" class="pdf-bar-close" id="pdfClose" aria-label="Close">&times;</button>
+    </div>
+    <iframe id="pdfFrame" title="PDF viewer"></iframe>
+  </div>
+</div>
+
+<!-- and add this next to your other script tag: -->
+<script src="pdf-viewer.js"></script>
