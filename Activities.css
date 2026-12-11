@@ -5,30 +5,49 @@
 .activity-section:first-of-type{border-top:none;padding-top:0;}
 .activity-section h2{font-size:30px;font-weight:800;margin-bottom:8px;letter-spacing:-0.01em;}
 .activity-section > .container > p.section-sub{color:var(--text-dim);font-size:15px;margin-bottom:32px;}
-.list-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;}
+
+/* 3 cards per row, same layout as the dashboard cards on the home page */
+.list-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+
 .list-card{
-  background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:24px;
-  transition:transform .2s,border-color .2s;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:18px;
+  padding:0;
+  overflow:hidden;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:transform .25s,border-color .25s;
 }
-.list-card:hover{transform:translateY(-4px);border-color:var(--purple);}
-.list-card h4{font-size:16px;font-weight:700;margin-bottom:8px;}
-.list-card p{font-size:13.5px;color:var(--text-dim);line-height:1.6;}
-/* picture added to a list-card (currently used on Quiz 1) */
-/* height:auto + object-fit:contain shows the whole image instead of cropping it */
+.list-card:hover{transform:translateY(-6px);border-color:var(--purple);}
+
+.list-card h4{font-size:16px;font-weight:700;padding:20px 20px 0;margin-bottom:6px;}
+.list-card p{font-size:13.5px;color:var(--text-dim);line-height:1.6;padding:0 20px 20px;}
+
+/* picture fills the top of the card at a fixed height */
 .list-card-img{
   width:100%;
-  height:auto;
-  object-fit:contain;
-  border-radius:10px;
-  margin-bottom:16px;
+  height:170px;
+  object-fit:cover;
+  object-position:top center;
+  border-radius:0;
+  margin:0;
   display:block;
 }
+
 .jump-nav{display:flex;gap:10px;margin-bottom:50px;flex-wrap:wrap;}
 .jump-nav a{
   font-size:13.5px;font-weight:600;color:var(--text-dim);border:1px solid var(--card-border);
   padding:8px 16px;border-radius:999px;transition:.2s;
 }
 .jump-nav a:hover{color:var(--text);border-color:var(--purple);background:rgba(124,92,255,0.08);}
+
+/* tablet: 2 per row, phone: 1 per row */
+@media (max-width:900px){
+  .list-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:600px){
+  .list-grid{grid-template-columns:1fr;}
+}
 
 /* makes it obvious the card is clickable */
 .lightbox-trigger{cursor:zoom-in;}
@@ -58,7 +77,6 @@
   box-shadow:0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.1);
 }
 
-/* close button */
 .lightbox-close{
   position:absolute;
   top:20px;
@@ -79,7 +97,6 @@
 }
 .lightbox-close:hover{background:rgba(255,255,255,.18);transform:scale(1.06);color:#fff;}
 
-/* arrows: only visible when the popup has more than one photo */
 .lightbox-arrow{
   display:none;
   position:absolute;
@@ -111,13 +128,11 @@
 }
 .lightbox-arrow:active{transform:translateY(-50%) scale(.96);}
 
-/* remove the default focus box, keep a clean ring for keyboard users */
 .lightbox-arrow:focus,
 .lightbox-close:focus{outline:none;}
 .lightbox-arrow:focus-visible,
 .lightbox-close:focus-visible{outline:2px solid var(--purple);outline-offset:3px;}
 
-/* counter pill, bottom center */
 .lightbox-counter{
   display:none;
   position:absolute;
