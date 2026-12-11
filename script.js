@@ -95,3 +95,62 @@ if (lightboxOverlay && lightboxImg) {
     if (e.key === 'ArrowLeft') prevPhoto();
   });
 }
+
+// ---------- PDF viewer (click an Activity card to read its PDF) ----------
+const pdfOverlay = document.getElementById('pdfOverlay');
+const pdfFrame = document.getElementById('pdfFrame');
+const pdfTitle = document.getElementById('pdfTitle');
+const pdfNewTab = document.getElementById('pdfNewTab');
+const pdfDownload = document.getElementById('pdfDownload');
+const pdfClose = document.getElementById('pdfClose');
+
+if (pdfOverlay && pdfFrame) {
+  let pdfLastTrigger = null;
+
+  // phones and tablets often can't show a PDF inside a popup, so open it in a new tab there
+  function pdfUseNewTab() {
+    return window.matchMedia('(max-width:900px)').matches ||
+           window.matchMedia('(pointer:coarse)').matches;
+  }
+
+  function openPdf(url, name, trigger) {
+    if (pdfUseNewTab()) {
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
+    pdfLastTrigger = trigger;
+    pdfTitle.textContent = name || 'PDF';
+    pdfNewTab.href = url;
+    pdfDownload.href = url;
+    pdfFrame.src = url + '#view=FitH';
+    pdfOverlay.classList.add('open');
+    document.body.classList.add('pdf-open');
+    pdfClose.focus();
+  }
+
+  function closePdf() {
+    pdfOverlay.classList.remove('open');
+    document.body.classList.remove('pdf-open');
+    pdfFrame.src = 'about:blank';
+    if (pdfLastTrigger) pdfLastTrigger.focus();
+  }
+
+  // any button with data-pdf="file.pdf" opens that file (data-title sets the popup title)
+  document.querySelectorAll('[data-pdf]').forEach(el => {
+    el.addEventListener('click', () =>
+      openPdf(el.getAttribute('data-pdf'), el.getAttribute('data-title'), el)
+    );
+  });
+
+  pdfClose.addEventListener('click', closePdf);
+
+  // clicking the dark background also closes it
+  pdfOverlay.addEventListener('click', (e) => {
+    if (e.target === pdfOverlay) closePdf();
+  });
+
+  // esc closes it
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pdfOverlay.classList.contains('open')) closePdf();
+  });
+}
