@@ -6,7 +6,7 @@
 <title>Activities — Aerxn</title>
 <link rel="icon" type="image/jpeg" href="asaka.png">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="Activities.css">
+<link rel="stylesheet" href="Activities.css?v=2">
 </head>
 <body>
 
@@ -55,27 +55,27 @@
         <p>Emerging Technologies<br>Date: 08/25/2026</p>
       </div>
       <div class="list-card">
-        <img src="quiz 2.png" alt="Quiz 1" class="list-card-img lightbox-trigger" loading="lazy">
+        <img src="quiz 2.png" alt="Quiz 2" class="list-card-img lightbox-trigger" loading="lazy">
         <h4>Quiz 2</h4>
         <p>Module 2: Requirements Analysis and Unified Modeling Language</p>
       </div>
       <div class="list-card">
-        <img src="quiz 3.png" alt="Quiz 1" class="list-card-img lightbox-trigger" loading="lazy">
+        <img src="quiz 3.png" alt="Quiz 3" class="list-card-img lightbox-trigger" loading="lazy">
         <h4>Quiz 3</h4>
         <p>Module 3: The Solid Principles </p>
       </div>
       <div class="list-card">
-        <img src="long quiz.png" alt="Quiz 1" class="list-card-img lightbox-trigger" loading="lazy">
+        <img src="long quiz.png" alt="Long Quiz" class="list-card-img lightbox-trigger" loading="lazy">
         <h4>Long Quiz</h4>
         <p>Emerging Technologies, Requirements Analysis, SOLID Principles & Design Patterns</p>
       </div>
       <div class="list-card">
-        <img src="quiz4.png" alt="Quiz 1" class="list-card-img lightbox-trigger" loading="lazy">
+        <img src="quiz4.png" alt="Quiz 4" class="list-card-img lightbox-trigger" loading="lazy">
         <h4>Quiz 4</h4>
         <p>Software Review & Inspection</p>
       </div>
       <div class="list-card">
-        <img src="quiz5.png" alt="Quiz 1" class="list-card-img lightbox-trigger" loading="lazy">
+        <img src="quiz5.png" alt="Quiz 5" class="list-card-img lightbox-trigger" loading="lazy">
         <h4>Quiz 5</h4>
         <p>Advanced Software Architecture and Design Principles</p>
       </div>
@@ -83,35 +83,35 @@
   </div>
 </section>
 
-<!--activities (PDF) section-->
+<!--activities (PDF) section: the WHOLE card opens the PDF-->
 <section class="activity-section" id="labact">
   <div class="container">
     <h2>Activities</h2>
     <p class="section-sub">All laboratory activities compiled here.</p>
     <div class="list-grid">
 
-      <div class="list-card pdf-card">
-        <button type="button" class="pdf-thumb" data-pdf="pdf/Module1_Act1.pdf" data-title="Activity 1: Emerging Technologies" aria-label="Open Activity 1 PDF">
+      <div class="list-card pdf-card" data-pdf="pdf/Module1_Act1.pdf" data-title="Activity 1: Emerging Technologies" role="button" tabindex="0" aria-label="Open Activity 1 PDF">
+        <div class="pdf-thumb">
           <img src="act1-cover.jpg" alt="Cover page of Activity 1" class="list-card-img" loading="lazy">
           <span class="pdf-badge">PDF</span>
-        </button>
+        </div>
         <h4>Activity 1</h4>
         <p>Module 1: Emerging Technologies<br>DCIT 26 · September 2026</p>
         <div class="pdf-actions">
-          <button type="button" class="pdf-btn pdf-btn-primary" data-pdf="pdf/Module1_Act1.pdf" data-title="Activity 1: Emerging Technologies">View PDF</button>
+          <span class="pdf-btn pdf-btn-primary">View PDF</span>
           <a class="pdf-btn" href="pdf/Module1_Act1.pdf" download>Download</a>
         </div>
       </div>
 
-      <div class="list-card pdf-card">
-        <button type="button" class="pdf-thumb" data-pdf="pdf/Module2_Act2.pdf" data-title="Activity 2: Smart Manufacturing Interview Guide" aria-label="Open Activity 2 PDF">
+      <div class="list-card pdf-card" data-pdf="pdf/Module2_Act2.pdf" data-title="Activity 2: Smart Manufacturing Interview Guide" role="button" tabindex="0" aria-label="Open Activity 2 PDF">
+        <div class="pdf-thumb">
           <img src="act2-cover.jpg" alt="Cover page of Activity 2" class="list-card-img" loading="lazy">
           <span class="pdf-badge">PDF</span>
-        </button>
+        </div>
         <h4>Activity 2</h4>
         <p>Module 2: Smart Manufacturing Interview Guide<br>DCIT 26 · September 2026</p>
         <div class="pdf-actions">
-          <button type="button" class="pdf-btn pdf-btn-primary" data-pdf="pdf/Module2_Act2.pdf" data-title="Activity 2: Smart Manufacturing Interview Guide">View PDF</button>
+          <span class="pdf-btn pdf-btn-primary">View PDF</span>
           <a class="pdf-btn" href="pdf/Module2_Act2.pdf" download>Download</a>
         </div>
       </div>
@@ -127,7 +127,7 @@
     <p class="section-sub">All exams compiled here.</p>
     <div class="list-grid">
       <div class="list-card">
-        <img src="Midtermexam.jpg" alt="Quiz 1" class="list-card-img lightbox-trigger" loading="lazy">
+        <img src="Midtermexam.jpg" alt="Midterm Exam" class="list-card-img lightbox-trigger" loading="lazy">
         <h4>Midterm Exam</h4>
         <p>Midterms 10/05/2026.</p>
       </div>
@@ -147,7 +147,7 @@
     <div class="list-grid">
       <div class="list-card">
         <!-- data-images = the pictures shown in the popup, in order -->
-        <img src="page1_finalproj.jpg" alt="page 1" class="list-card-img lightbox-trigger" loading="lazy"
+        <img src="page1_finalproj.jpg" alt="Final project, page 1" class="list-card-img lightbox-trigger" loading="lazy"
              data-images="page1_finalproj.jpg, page2_finalproj.jpg">
         <h4>Final Project</h4>
         <p>12/10/2026</p>
@@ -197,6 +197,6 @@
   </div>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
