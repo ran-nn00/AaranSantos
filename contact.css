@@ -1,5 +1,5 @@
 /* ================= CONTACT PAGE STYLES ================= */
-/* Loaded on contact.html only, alongside the shared style.css */
+/* only loaded on contact.html, together with the shared style.css */
 
 .contact-page{padding:70px 0;}
 .contact-page .container{max-width:1450px;}
@@ -39,6 +39,19 @@
 }
 .contact-form-card input:focus, .contact-form-card select:focus, .contact-form-card textarea:focus{outline:2px solid var(--purple);outline-offset:1px;}
 .contact-form-card textarea{resize:vertical;min-height:130px;}
+
+/* Chrome makes autofilled boxes light blue, this keeps them dark like the other boxes */
+.contact-form-card input:-webkit-autofill,
+.contact-form-card input:-webkit-autofill:hover,
+.contact-form-card input:-webkit-autofill:focus,
+.contact-form-card input:-webkit-autofill:active{
+  -webkit-text-fill-color:var(--text);
+  -webkit-box-shadow:0 0 0 1000px var(--bg) inset;
+  box-shadow:0 0 0 1000px var(--bg) inset;
+  caret-color:var(--text);
+  transition:background-color 9999s ease-in-out 0s;
+}
+
 .btn-send{
   width:100%;background:#fff;color:#0a0a14;border:none;padding:17px 0;border-radius:12px;
   font-weight:700;font-size:15.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
