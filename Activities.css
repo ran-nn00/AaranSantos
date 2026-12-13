@@ -277,40 +277,70 @@ body.pdf-open{overflow:hidden;}
   .pdf-bar-btn{display:none;}
 }
 
-/* ---------- GITHUB REPO BUTTON (aurora) ---------- */
+/* ---------- github button ---------- */
 .repo-actions{padding:0 20px 20px;}
+
+.pdf-btn,
 .repo-btn{
   position:relative;
+  isolation:isolate;
+  overflow:hidden;
   display:inline-flex;
   align-items:center;
+  justify-content:center;
   gap:10px;
-  padding:13px 24px;
+  padding:11px 20px;
   border-radius:999px;
-  font-size:14px;
+  font-family:inherit;
+  font-size:13px;
   font-weight:700;
-  color:#fff;
-  overflow:hidden;
-  isolation:isolate;
-  border:1px solid rgba(167,139,250,.35);
+  color:var(--text);
+  background:transparent;
+  border:1px solid var(--card-border);
+  cursor:pointer;
+  transition:border-color .3s, box-shadow .3s, transform .2s;
+}
+
+/* aurora gradient layer (hidden until hover / click) */
+.pdf-btn::before,
+.repo-btn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:0;
+  transition:opacity .35s;
   background:
     radial-gradient(110% 170% at 0% 55%, #9d34ff 0%, #6d28d9 38%, rgba(76,29,149,0) 72%),
     radial-gradient(75% 130% at 58% 25%, rgba(124,58,237,.5) 0%, rgba(124,58,237,0) 70%),
     linear-gradient(90deg, #2b1058 0%, #0b0714 100%);
-  box-shadow:0 8px 24px rgba(109,40,217,.35);
-  transition:transform .2s, box-shadow .2s;
 }
-/* film grain, like your reference image */
+
+/* film grain layer */
+.pdf-btn::after,
 .repo-btn::after{
   content:"";
   position:absolute;
   inset:0;
   z-index:-1;
-  opacity:.22;
+  opacity:0;
   mix-blend-mode:overlay;
+  transition:opacity .35s;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
-.repo-btn:hover{
+
+.pdf-btn:hover, .repo-btn:hover,
+.pdf-btn:focus-visible, .repo-btn:focus-visible,
+.pdf-btn:active, .repo-btn:active{
+  color:#fff;
+  background:transparent;
+  border-color:rgba(167,139,250,.5);
+  box-shadow:0 8px 24px rgba(109,40,217,.4);
   transform:translateY(-2px);
-  box-shadow:0 12px 32px rgba(139,60,255,.5);
 }
-.repo-btn:focus-visible{outline:2px solid var(--purple);outline-offset:3px;}
+.pdf-btn:hover::before, .repo-btn:hover::before,
+.pdf-btn:focus-visible::before, .repo-btn:focus-visible::before,
+.pdf-btn:active::before, .repo-btn:active::before{opacity:1;}
+.pdf-btn:hover::after, .repo-btn:hover::after,
+.pdf-btn:focus-visible::after, .repo-btn:focus-visible::after,
+.pdf-btn:active::after, .repo-btn:active::after{opacity:.22;}
