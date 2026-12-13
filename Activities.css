@@ -276,3 +276,25 @@ body.pdf-open{overflow:hidden;}
   .pdf-modal{max-height:100%;border-radius:0;}
   .pdf-bar-btn{display:none;}
 }
+
+/* ---------- GITHUB REPO BUTTON ---------- */
+.repo-actions{padding:0 20px 20px;}
+.repo-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 20px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+  color:#2b2118;
+  background:#e8c9a0;
+  border:1px solid transparent;
+  transition:transform .2s, background .2s, box-shadow .2s;
+}
+.repo-btn:hover{
+  background:#f0d5b0;
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(232,201,160,.25);
+}
+.repo-btn:focus-visible{outline:2px solid var(--purple);outline-offset:3px;}
