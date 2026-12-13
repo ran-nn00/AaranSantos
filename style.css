@@ -348,13 +348,15 @@
     background:var(--card);border:1px solid var(--card-border);border-radius:18px;overflow:hidden;
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     transition:transform .25s, border-color .25s;
-    display:block;cursor:pointer;
+    display:flex;flex-direction:column; /* was display:block, now a column so the link can sit at the bottom */
+    cursor:pointer;
   }
   .project-card:hover{transform:translateY(-6px);border-color:var(--purple);} /* card lifts up a bit on hover */
   .project-thumb{
     height:170px;position:relative;
     font-weight:700;font-size:12px;color:rgba(255,255,255,0.75);
     overflow:hidden;
+    flex-shrink:0; /* keeps the thumbnail from shrinking inside the flex card */
   }
   .thumb-1{background:conic-gradient(from 200deg,#ff6ec7,#a78bfa,#6ec7ff);}
   .thumb-2{background:linear-gradient(135deg,#f0f0ff,#d9c7ff);}
@@ -372,12 +374,18 @@
     display:block;
     border-radius:0;
   }
-  .project-body{padding:20px;}
+  .project-body{
+    padding:20px;
+    flex:1;                       /* body fills the leftover height of the card */
+    display:flex;flex-direction:column;
+  }
   .project-body h4{font-size:16px;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.01em;}
   .project-body p{font-family:'Inter',sans-serif;font-size:13.5px;color:var(--text-dim);line-height:1.6;margin-bottom:14px;}
   .view-link{
     font-family:'Inter',sans-serif;
     font-size:13px;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:6px;
+    margin-top:auto;              /* pushes the link to the bottom of the card so all links line up */
+    align-self:flex-start;        /* keeps it from stretching full width */
   }
   .dots-nav{display:flex;justify-content:center;gap:8px;margin-top:36px;}
   .dots-nav span{width:7px;height:7px;border-radius:50%;background:var(--card-border);}
